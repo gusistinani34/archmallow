@@ -1,0 +1,17 @@
+# Built artifacts
+work/
+out/
+*.iso
+*.iso.* 
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Package cache
+/var/cache/pacman/archmallow/

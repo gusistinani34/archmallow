@@ -1,0 +1,59 @@
+name: Build Archmallow KDE ISO
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+concurrency:
+  group: build-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build ISO in Arch container
+        run: |
+          docker run --rm \
+            -v "$PWD:/archmallow:rw" \
+            -w /archmallow \
+            archlinux:latest \
+            bash -c '
+              set -euo pipefail
+              pacman -Sy --noconfirm --needed archiso
+              profiles/archmallow/build.sh
+            '
+
+      - name: Verify ISO artifact
+        run: |
+          ls -lh profiles/archmallow/out/*.iso
+          file profiles/archmallow/out/*.iso
+          if [ ! -s profiles/archmallow/out/*.iso ]; then
+            echo "ISO missing or empty" >&2
+            exit 1
+          fi
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: archmallow-iso
+          path: profiles/archmallow/out/*.iso
+          retention-days: 7
+          overwrite: true
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Shellcheck build script
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck profiles/archmallow/build.sh

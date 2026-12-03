@@ -1,0 +1,6 @@
+# Archmallow KDE Live ISO
+# Lean, stable, fully customizable Arch Linux live image with Plasma Desktop.
+
+# Enable services that should run in the live environment.
+ln -sf /usr/lib/systemd/system/NetworkManager.service /etc/systemd/system/multi-user.target.wants/NetworkManager.service
+ln -sf /usr/lib/systemd/system/sddm.service /etc/systemd/system/graphical.target.wants/sddm.service
