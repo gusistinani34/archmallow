@@ -34,9 +34,9 @@ jobs:
 
       - name: Verify ISO artifact
         run: |
-          ls -lh profiles/archmallow/out/*.iso
-          file profiles/archmallow/out/*.iso
-          if [ ! -s profiles/archmallow/out/*.iso ]; then
+          ls -lh out/*.iso
+          file out/*.iso
+          if [ ! -s out/*.iso ]; then
             echo "ISO missing or empty" >&2
             exit 1
           fi
@@ -45,7 +45,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: archmallow-iso
-          path: profiles/archmallow/out/*.iso
+          path: out/*.iso
           retention-days: 7
           overwrite: true
 
