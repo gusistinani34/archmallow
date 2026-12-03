@@ -28,7 +28,6 @@ xorg-server
 xorg-xinit
 mesa
 libva-mesa-driver
-mesa-vulkan-drivers
 vulkan-radeon
 vulkan-intel
 vulkan-mesa-layers
@@ -36,7 +35,7 @@ xf86-input-libinput
 xf86-video-vesa
 
 # Networking / audio / bluetooth
-NetworkManager
+networkmanager
 network-manager-applet
 pipewire
 pipewire-pulse
@@ -58,7 +57,6 @@ curl
 sudo
 man-db
 man-pages
-terminfo
 arch-install-scripts
 gptfdisk
 dosfstools
@@ -73,7 +71,6 @@ polkit-kde-agent
 gpm
 lm_sensors
 smartmontools
-systemd-boot
 grub
 
 # Filesystem / disk utilities
