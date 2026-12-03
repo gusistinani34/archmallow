@@ -14,6 +14,8 @@ mkdir -p "$WORK" "$OUT"
 
 echo "[archmallow] enabling live-session services"
 # NetworkManager and SDDM start automatically on the live ISO.
+mkdir -p "$PROFILE/airootfs/etc/systemd/system/multi-user.target.wants"
+mkdir -p "$PROFILE/airootfs/etc/systemd/system/graphical.target.wants"
 ln -sf /usr/lib/systemd/system/NetworkManager.service \
   "$PROFILE/airootfs/etc/systemd/system/multi-user.target.wants/NetworkManager.service"
 ln -sf /usr/lib/systemd/system/sddm.service \
