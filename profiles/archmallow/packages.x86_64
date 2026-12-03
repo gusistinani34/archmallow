@@ -58,6 +58,7 @@ sudo
 man-db
 man-pages
 arch-install-scripts
+fastfetch
 gptfdisk
 dosfstools
 ntfs-3g
