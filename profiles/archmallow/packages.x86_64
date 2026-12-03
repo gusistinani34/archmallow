@@ -73,6 +73,8 @@ polkit-kde-agent
 gpm
 lm_sensors
 smartmontools
+systemd-boot
+grub
 
 # Filesystem / disk utilities
 udisks2

@@ -12,4 +12,4 @@ buildmodes=('iso')
 arch='x86_64'
 pacman_conf='pacman.conf'
 airootfs_override='true'
-bootmodes=('bios.syslinux.mbr' 'bios.syslinux.eltorito' 'uefi-x64.grub.esp' 'uefi-x64.systemd-boot.esp' 'uefi-x64.systemd-boot.eltorito')
+bootmodes=('uefi-x64.systemd-boot.esp')
