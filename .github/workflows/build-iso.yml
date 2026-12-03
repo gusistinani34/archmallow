@@ -22,7 +22,7 @@ jobs:
       - name: Build ISO in Arch container
         run: |
           chmod +x profiles/archmallow/build.sh profiles/archmallow/profiledef.sh
-          docker run --rm \
+          docker run --rm --privileged \
             -v "$PWD:/archmallow:rw" \
             -w /archmallow \
             archlinux:latest \
